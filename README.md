@@ -18,17 +18,11 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-To download the released checkpoint and demo samples, install the Hug Face CLI:
-
-```bash
-pip install -U "huggingface_hub[cli]"
-```
-
 ---
 
 ## Quick start
 
-### 1. Twenty-case zero-shot demo
+### 1. 20-case zero-shot demo
 
 The 20 demo samples are hosted separately on Hugging Face:
 
@@ -79,21 +73,19 @@ python scripts/zero_shot.py \
   -- cuda
 ```
 
-The script reports positive-versus-negative softmax probabilities for LM, LAD, LCX, and RCA. Input volumes must already be cardiac-cropped and resampled to the training resolution. Intensities are clipped to `[-500, 1000] HU`, mapped to `[0, 1]`, and repeated across three channels.
-
 ### 3. Python feature extraction
 
 ```python
 from unrealclip import UnrealCLIP
 
 model = UnrealCLIP.from_checkpoint(
-    "weights/model.safetensors    text_model="bert-base-uncased",  # or your_path/to/bert-base-uncased
+    "weights/model.safetensors    text_model="bert-base-uncased",
     device="cuda",
 )
 
-image_features = model.encode_image(images)        # (B, 768), L2-normalized
+image_features = model.encode_image(images)
 text_features = model.encode_text(input_ids, attention_mask)
-volume_features = model.extract_features(images)  # (B, 102), before projection
+volume_features = model.extract_features(images)=
 ```
 
 Checkpoint loading is strict and reports missing, unexpected, and shape-mismatched tensors. A `config.json` next to the checkpoint is loaded automatically when available.
@@ -110,7 +102,7 @@ Checkpoint loading is strict and reports missing, unexpected, and shape-mismatch
     {
       "image": "your_path/to/ccta.nii.gz",
       "text": "your_path/to/report.txt",
-      "vessels": [0, 1, 0, ]
+      "vessels": [0, 1, 0, 1]
     }
   ],
   "test": []
@@ -118,8 +110,6 @@ Checkpoint loading is strict and reports missing, unexpected, and shape-mismatch
 ```
 
 `vessels` contains binary abnormality labels in **LM/LAD/LCX/RCA** order. The collator converts them into `[vessel] has (no) stenosis or plaque` statements.
-
-Instead of `vessels`, a record may contain four pre-extracted `vessel_texts`. Inline report text can be supplied with `report` instead of a report file through `text`. Images may be `.nii`, `.nii.gz`, `.npy`, or `.pt`; reports are tokenized to 512 tokens and VL-Texts to 64 tokens.
 
 **Zero-shot batch evaluation** — a CSV with `case_id`, `image_file`, and these label columns:
 
