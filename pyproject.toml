@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unrealclip"
+version = "0.1.0"
+description = "Progressive unreality supervision for CCTA vision-language understanding"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "transformers>=4.36",
+    "safetensors>=0.4",
+    "monai>=1.2",
+    "SimpleITK>=2.2",
+    "numpy>=1.24",
+    "PyYAML>=6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["unrealclip*"]
