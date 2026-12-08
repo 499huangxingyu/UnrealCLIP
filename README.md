@@ -176,7 +176,7 @@ logit_scale
 
 ## Weights and demo samples
 
-The pretrained checkpoint and demo samples are hosted on Hugging Face ([99xy/UnrealCLIP](https://huggingface.co/99xy/UnrealCLIP/tree/main)):
+The pretrained checkpoint and demo samples are hosted on Hugging Face:
 
 | Artifact | Purpose | Download |
 |---|---|---|
