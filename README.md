@@ -24,7 +24,7 @@ pip install -e .
 
 ### 1. 20-case zero-shot demo
 
-The 20 demo samples are hosted separately on Hugging Face:
+The 20 demo samples are hosted separately on Hugging Face.
 
 You can manually download the [pretrained checkpoint](https://huggingface.co/99xy/UnrealCLIP/resolve/main/model.safetensors) the [20 demo samples](https://huggingface.co/99xy/UnrealCLIP/tree/main/samples) from Hugging Face.
 
