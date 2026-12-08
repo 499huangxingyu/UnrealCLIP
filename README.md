@@ -3,11 +3,9 @@
 **UnrealCLIP** is a coronary-specific 3D vision–language model for comprehensive CCTA understanding. It introduces **progressive unreality supervision** to learn fine-grained semantic discrimination from counterfactual–text pairs.
 
 - **VAG-Supervision** — aligns CCTA images with structured descriptions of LM, LAD, LCX, and RCA for localized vessel-level learning.
-- **PU-Supervision** — combines assertion flipping with 11 graded semantic modifiers and continuous matching labels in `[0, 1]`.
+- **PU-Supervision** — combines assertion flipping with graded semantic modifiers and continuous matching labels.
 - **Adaptive Sampler** — tracks per-bucket loss with an EMA and progressively samples harder counterfactuals while retaining exposure to easy buckets.
 - **Zero-shot evaluation** — supports patient- and vessel-level stenosis/plaque detection task-specific fine-tuning.
-
-The model uses a 3D Swin Transformer image encoder and a BERT text encoder. Its training objective is `L = L_CLIP + 0.2 * L_PU`, with `n_flip=2`, `K=5`, EMA `alpha=0.9`, temperature `1.0`, and uniform weight `0.3` by default.
 
 ---
 
