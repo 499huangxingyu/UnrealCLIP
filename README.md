@@ -1,11 +1,11 @@
 # UnrealCLIP
 
-**UnrealCLIP** is a coronary-specific 3D vision–language model for comprehensive CCTA understanding. It introduces **progressive unreality supervision** to learn fine-grained semantic discrimination from counterfactual–text pairs.
+**UnrealCLIP** is a coronary-specific 3D vision–language model for comprehensive CCTA understanding. It introduces **progressive unreality supervision** to learn fine-grained semantic discrimination from counterfactual image–text pairs.
 
 - **VAG-Supervision** — aligns CCTA images with structured descriptions of LM, LAD, LCX, and RCA for localized vessel-level learning.
 - **PU-Supervision** — combines assertion flipping with graded semantic modifiers and continuous matching labels.
 - **Adaptive Sampler** — tracks per-bucket loss with an EMA and progressively samples harder counterfactuals while retaining exposure to easy buckets.
-- **Zero-shot evaluation** — supports patient- and vessel-level stenosis/plaque detection task-specific fine-tuning.
+- **Zero-shot evaluation** — supports vessel-level stenosis/plaque detection without task-specific fine-tuning.
 
 ---
 
@@ -26,7 +26,7 @@ pip install -e .
 
 The 20 demo samples are hosted separately on Hugging Face.
 
-You can manually download the [pretrained checkpoint](https://huggingface.co/99xy/UnrealCLIP/resolve/main/model.safetensors) the [20 demo samples](https://huggingface.co/99xy/UnrealCLIP/tree/main/samples) from Hugging Face.
+You can manually download the [pretrained checkpoint](https://huggingface.co/99xy/UnrealCLIP/resolve/main/model.safetensors) and the [20 demo samples](https://huggingface.co/99xy/UnrealCLIP/tree/main/samples) from Hugging Face.
 
 Place `model.safetensors` under `weights/`, and place the downloaded sample files under `samples/`. Alternatively, download both from the repository root using the Hugging Face CLI:
 
@@ -44,7 +44,8 @@ The downloaded data contains:
 samples/
 ├── images/
 │   ├── case_01.nii
-│   ├──│   └── case_20.nii
+│   ├── ...
+│   └── case_20.nii
 └── labels.csv
 ```
 
@@ -116,7 +117,7 @@ Checkpoint loading is strict and reports missing, unexpected, and shape-mismatch
 ```text
 LM_stenosis, LM_plaque,
 LAD_stenosis, LAD_plaque,
-LCX_stosis, LCX_plaque,
+LCX_stenosis, LCX_plaque,
 RCA_stenosis, RCA_plaque
 ```
 
@@ -139,7 +140,7 @@ python scripts/zero_shot_batch.py \
 
 ## Pretraining
 
-Edit theyour_path/...` placeholders in `configs/pretrain.yaml`, then run on four GPUs:
+Edit your_path/...` placeholders in `configs/pretrain.yaml`, then run on four GPUs:
 
 ```bash
 torchrun --nproc_per_node=4 scripts/pretrain.py --config configs/pretrain.yaml
@@ -185,7 +186,7 @@ The pretrained checkpoint and demo samples are hosted on Hugging Face:
 To download only the checkpoint:
 
 ```bash
-huggingface-cli download 99/UnrealCLIP model.safetensors --local-dir weights
+huggingface-cli download 99xy/UnrealCLIP model.safetensors --local-dir weights
 ```
 
 To download only the demo samples:
@@ -204,7 +205,7 @@ UnrealCLIP/
 │   ├── models/        # Swin3D, UnrealCLIP, VAG/PU-Supervision, Adaptive Sampler
 │   ├── data/          # CCTA preprocessing, dataset, main-process PU collator
 │   ├── engine/        # pretraining loop and optimization utilities
-│   └──/         # config, seed, checkpoint I/O, distributed helpers
+└── utils/             # config, seed, checkpoint I/O, distributed helpers
 ├── configs/           # ready-to-edit YAML configs
 ├── scripts/           # pretraining and zero-shot CLI entry points
 └── weights/           # place model.safetensors here (not tracked by Git)
